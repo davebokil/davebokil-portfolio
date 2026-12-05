@@ -18,6 +18,36 @@ const hovering = ref(false)
 const dragging = ref(false)
 const turning = ref(false)
 
+// --- Idle "breathing": the corner gently lifts and settles to read as peelable. Driven from
+// JS (not a CSS animation) so hover/drag always grow smoothly from the current size; removing
+// a CSS animation makes the size snap instead of transitioning.
+const BREATHE = 20 // extra px at the top of a breath
+const BREATHE_MS = 3200
+const breathing = ref(false)
+let breatheRaf = 0
+let breatheStart = 0
+let breatheTimer = 0
+function breatheTick(now) {
+  const t = ((now - breatheStart) % BREATHE_MS) / BREATHE_MS
+  size.value = IDLE + (BREATHE * (1 - Math.cos(t * 2 * Math.PI))) / 2
+  breatheRaf = requestAnimationFrame(breatheTick)
+}
+function stopBreathing() {
+  clearTimeout(breatheTimer)
+  cancelAnimationFrame(breatheRaf)
+  breathing.value = false
+}
+// Start once the corner has settled back at its idle size (after the 0.6s transition)
+function scheduleBreathing(delay = 600) {
+  stopBreathing()
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+  breatheTimer = setTimeout(() => {
+    breathing.value = true
+    breatheStart = performance.now()
+    breatheRaf = requestAnimationFrame(breatheTick)
+  }, delay)
+}
+
 // Eye sits in the middle of the revealed triangle, but never drifts past the screen centre
 const eyeStyle = computed(() => {
   const s = size.value
@@ -50,6 +80,7 @@ let startY = 0
 let moved = false
 function onDown(e) {
   if (turning.value) return
+  stopBreathing()
   dragging.value = true
   lockScroll(true)
   moved = false
@@ -71,6 +102,7 @@ function onUp() {
   else {
     lockScroll(false)
     size.value = hovering.value ? HOVER : IDLE
+    if (!hovering.value) scheduleBreathing()
   }
 }
 
@@ -78,6 +110,7 @@ function onUp() {
 let turnTimer = 0
 function turnPage() {
   if (turning.value) return
+  stopBreathing()
   turning.value = true
   lockScroll(true)
   size.value = (vw.value + vh.value) * 1.05
@@ -86,22 +119,28 @@ function turnPage() {
 
 function onEnter() {
   hovering.value = true
+  stopBreathing()
   if (!dragging.value && !turning.value) size.value = HOVER
 }
 function onLeave() {
   hovering.value = false
-  if (!dragging.value && !turning.value) size.value = IDLE
+  if (!dragging.value && !turning.value) {
+    size.value = IDLE
+    scheduleBreathing()
+  }
 }
 
 onMounted(() => {
   onResize()
   window.addEventListener("resize", onResize, { passive: true })
   window.visualViewport?.addEventListener("resize", onResize, { passive: true })
+  scheduleBreathing(0)
 })
 onBeforeUnmount(() => {
   window.removeEventListener("resize", onResize)
   window.visualViewport?.removeEventListener("resize", onResize)
   clearTimeout(turnTimer)
+  stopBreathing()
   lockScroll(false)
 })
 </script>
@@ -110,7 +149,7 @@ onBeforeUnmount(() => {
   <button
     type="button"
     class="curl"
-    :class="{ 'is-idle': !hovering && !dragging && !turning, 'is-dragging': dragging }"
+    :class="{ 'is-breathing': breathing, 'is-dragging': dragging }"
     :style="{ '--s': `${size}px`, '--page': bg, '--reveal': revealBg }"
     aria-label="Turn the page"
     @pointerenter="onEnter"
@@ -166,13 +205,9 @@ onBeforeUnmount(() => {
   transition: none;
 }
 
-/* Gentle "breathing" lift while idle so it reads as peelable */
-.curl.is-idle {
-  animation: breathe 3.2s ease-in-out infinite;
-}
-@keyframes breathe {
-  0%, 100% { width: 72px; height: 72px; }
-  50% { width: 92px; height: 92px; }
+/* Idle breathing is set every frame from JS, so no transition while it runs */
+.curl.is-breathing {
+  transition: none;
 }
 
 .curl:focus-visible {
@@ -211,11 +246,5 @@ onBeforeUnmount(() => {
     var(--page);
   clip-path: polygon(0 0, 100% 0, 0 100%);
   transition: background-color 0.5s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .curl.is-idle {
-    animation: none;
-  }
 }
 </style>

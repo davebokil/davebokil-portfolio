@@ -123,65 +123,12 @@ function onMove(e) {
     par.value = { x: nx * -24, y: ny * -24 }
   })
 }
-// --- Soundtrack: official YouTube player (full track). Browsers block audio until the
-// visitor interacts, so we try to autoplay and otherwise start on the first click/tap/key.
-const YT_VIDEO = "YIVpHNEPzDM" // "You're Gonna Miss Me" — 13th Floor Elevators (Topic)
-const playerEl = ref(null)
-const playing = ref(false)
-let player = null
-const GESTURES = ["pointerdown", "keydown", "touchstart"]
-
-function startAudio() {
-  if (!player || typeof player.playVideo !== "function") return
-  if (player.isMuted()) player.unMute()
-  player.setVolume(80)
-  player.playVideo()
-}
-function onFirstGesture() {
-  startAudio()
-  GESTURES.forEach((g) => window.removeEventListener(g, onFirstGesture))
-}
-
-function loadYouTubeApi() {
-  if (window.YT && window.YT.Player) return Promise.resolve(window.YT)
-  return new Promise((resolve) => {
-    const prev = window.onYouTubeIframeAPIReady
-    window.onYouTubeIframeAPIReady = () => {
-      prev?.()
-      resolve(window.YT)
-    }
-    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-      const tag = document.createElement("script")
-      tag.src = "https://www.youtube.com/iframe_api"
-      document.head.appendChild(tag)
-    }
-  })
-}
-
-onMounted(async () => {
+onMounted(() => {
   window.addEventListener("pointermove", onMove, { passive: true })
-  GESTURES.forEach((g) => window.addEventListener(g, onFirstGesture, { passive: true }))
-
-  const YT = await loadYouTubeApi()
-  if (!playerEl.value) return
-  player = new YT.Player(playerEl.value, {
-    videoId: YT_VIDEO,
-    width: "100%",
-    height: "100%",
-    playerVars: { autoplay: 1, playsinline: 1, rel: 0, loop: 1, playlist: YT_VIDEO },
-    events: {
-      onReady: () => startAudio(), // works only if the browser already allows sound
-      onStateChange: (e) => {
-        playing.value = e.data === YT.PlayerState.PLAYING && !player.isMuted()
-      },
-    },
-  })
 })
 onBeforeUnmount(() => {
   window.removeEventListener("pointermove", onMove)
-  GESTURES.forEach((g) => window.removeEventListener(g, onFirstGesture))
   cancelAnimationFrame(raf)
-  player?.destroy?.()
 })
 </script>
 
@@ -291,15 +238,6 @@ onBeforeUnmount(() => {
       </template>
     </PageCurl>
 
-    <!-- Soundtrack: official YouTube player (must stay visible per YouTube's terms) -->
-    <div class="psych__player">
-      <div class="psych__player-video"><div ref="playerEl" /></div>
-      <p class="psych__player-label">
-        <span v-if="playing">♪ Now playing</span>
-        <span v-else>♪ Click anywhere for sound</span>
-        <small>You're Gonna Miss Me · 13th Floor Elevators</small>
-      </p>
-    </div>
   </main>
 </template>
 
@@ -407,46 +345,6 @@ onBeforeUnmount(() => {
   letter-spacing: -0.015em;
   color: #000;
   text-align: left;
-}
-
-/* --- Player --- */
-.psych__player {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  width: 200px;
-  background: #120a0a;
-  border: 3px solid #8dc63f;
-  border-radius: 18px;
-  box-shadow: 4px 4px 0 #120a0a;
-  overflow: hidden;
-  z-index: 10;
-}
-.psych__player-video {
-  width: 200px;
-  height: 200px;
-}
-.psych__player-video :deep(iframe) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.psych__player-label {
-  margin: 0;
-  padding: 0.55rem 0.75rem 0.65rem;
-  font-family: "Shrikhand", "Cooper Black", serif;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  color: #f7d117;
-}
-.psych__player-label small {
-  display: block;
-  margin-top: 0.15rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.7rem;
-  color: #fdf3e1;
-  opacity: 0.85;
 }
 
 /* --- Nav: restyled to match the poster lettering --- */

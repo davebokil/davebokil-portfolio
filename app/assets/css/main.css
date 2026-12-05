@@ -161,6 +161,13 @@ main {
         align-items: center;
         gap: 0;
         padding: 0;
+        white-space: normal; /* long titles wrap instead of running off the screen */
+    }
+
+    /* Stacked menu is taller than on desktop: leave room so no item gets cut off */
+    .frame__links__dropdown:hover .frame__links__submenu,
+    .frame__links__dropdown:focus-within .frame__links__submenu {
+        max-height: 40rem;
     }
 
     .frame__links__submenu::before,
