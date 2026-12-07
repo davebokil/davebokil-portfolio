@@ -9,6 +9,9 @@ const props = defineProps({
   revealBg: { type: String, default: "#e1262c" }, // colour of the page underneath
 })
 
+const route = useRoute()
+const { trackEvent } = useTrackEvent()
+
 const IDLE = 72
 const HOVER = 150
 const size = ref(IDLE) // side of the folded square, in px
@@ -112,6 +115,7 @@ function turnPage() {
   if (turning.value) return
   stopBreathing()
   turning.value = true
+  trackEvent("page_curl_turn", "page_curl", route.path, props.to)
   lockScroll(true)
   size.value = (vw.value + vh.value) * 1.05
   turnTimer = setTimeout(() => navigateTo(props.to), 650)
