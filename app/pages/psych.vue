@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
     <PageCurl to="/" bg="#e1262c" reveal-bg="peachpuff">
       <template #default="{ boxStyle }">
         <span class="curl-home" :style="boxStyle">
-          <span class="curl-home__word" :style="{ fontSize: `calc(${boxStyle.width} * 0.27)` }">DAVE<br />BOKIL</span>
+          <span class="curl-home__word">DAVE<br />BOKIL</span>
         </span>
       </template>
     </PageCurl>
@@ -257,6 +257,15 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: psych-in 0.9s ease-out both;
+}
+
+/* Arrival: the page-curl lands on plain red + the eye, so the poster blooms in around it */
+@keyframes psych-in {
+  from { opacity: 0; }
+}
+.name {
+  animation: psych-in 0.9s ease-out 0.15s both;
 }
 
 .psych__fg {
@@ -334,6 +343,7 @@ onBeforeUnmount(() => {
 /* --- Page curl back home: the homepage wordmark peeking out --- */
 .curl-home {
   position: absolute;
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -345,6 +355,7 @@ onBeforeUnmount(() => {
   letter-spacing: -0.015em;
   color: #000;
   text-align: left;
+  font-size: 27cqw; /* tracks the box as it eases with the curl */
 }
 
 /* --- Nav: restyled to match the poster lettering --- */
@@ -391,7 +402,9 @@ onBeforeUnmount(() => {
   .spiral,
   .dot-bob,
   .dot-pulse,
-  .dot-spin {
+  .dot-spin,
+  .psych__bg,
+  .name {
     animation: none;
   }
   .name {

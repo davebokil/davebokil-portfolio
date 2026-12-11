@@ -5,7 +5,6 @@ const siteUrl = config.public.siteUrl
 const title = "Dave Bokil - Technical Product Growth, Innovation, and Strategy"
 const description =
 "Digital product and transformation leader with 10+ years of experience driving complex, multi-workstream initiatives across CRM, mobile, web, and enterprise platforms. I specialize in turning organizational needs into scalable digital systems, establishing delivery governance, and aligning cross-functional teams around shared outcomes."
-// "Dave Bokil is a Product leader with over a decade of experience taking technical products from 0 to 1 and managing interconnected portfolios across engineering, design, and cross-functional stakeholders. He brings rare fluency across both the technical and business dimensions of product, from hands-on API architecture to executive stakeholder communication."
 const ogImage = `${siteUrl}/images/og-image.jpg`
 
 useSeoMeta({
@@ -110,6 +109,16 @@ function fitAll() {
   fitToWidth(wordmark.value)
   fitToWidth(tagline.value, 0.97) // italic: a touch narrower so the slant doesn't crowd the edge
 }
+// --- Warm up /psych's display font after load, so its lettering doesn't swap in after the
+// page turn. Added from JS rather than useHead so it never blocks this page's first render.
+const PSYCH_FONT = "https://fonts.googleapis.com/css2?family=Shrikhand&display=swap"
+onMounted(() => {
+  if (document.querySelector(`link[href="${PSYCH_FONT}"]`)) return
+  const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href: PSYCH_FONT })
+  link.onload = () => document.fonts?.load('1em "Shrikhand"')
+  document.head.appendChild(link)
+})
+
 onMounted(async () => {
   fitAll()
   await document.fonts?.ready
@@ -140,7 +149,7 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
       <p class="content__text">Formerly a Software Engineer. <br>Currently <i>Director of Digital Products</i> at the
         <a href="https://www.nbpa.com/" target="_blank" rel="noreferrer">National Basketball Players Association</a>.</p>
     </div>
-    <PageCurl to="/psych" :bg="bg" />
+    <PageCurl to="/psych" :bg="bg" :landing="psychEyeBox" />
   </main>
 </template>
 

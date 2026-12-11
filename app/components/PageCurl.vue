@@ -7,6 +7,9 @@ const props = defineProps({
   to: { type: String, default: "/psych" },
   bg: { type: String, default: "peachpuff" }, // colour of the page being turned
   revealBg: { type: String, default: "#e1262c" }, // colour of the page underneath
+  // Optional (vw, vh) => { left, top, width, height }: where the revealed content sits on the
+  // destination page. While turning, the content grows into that box so the swap is seamless.
+  landing: { type: Function, default: null },
 })
 
 const route = useRoute()
@@ -51,14 +54,27 @@ function scheduleBreathing(delay = 600) {
   }, delay)
 }
 
-// Eye sits in the middle of the revealed triangle, but never drifts past the screen centre
+// Eye sits in the middle of the revealed triangle, but never drifts past the screen centre.
+// Anchored by right/bottom (like the curl itself) so it stays put while the box resizes;
+// while turning it moves into the destination page's own layout, if `landing` gives one.
 const eyeStyle = computed(() => {
   const s = size.value
-  const w = Math.min(s * 0.72, Math.min(vw.value, vh.value) * 0.6)
-  const h = w * (400 / 540)
-  const cx = Math.max(vw.value / 2, vw.value - s * 0.33) - (vw.value - s)
-  const cy = Math.max(vh.value / 2, vh.value - s * 0.31) - (vh.value - s)
-  return { width: `${w}px`, height: `${h}px`, left: `${cx - w / 2}px`, top: `${cy - h / 2}px` }
+  let box
+  if (turning.value && props.landing) {
+    box = props.landing(vw.value, vh.value)
+  } else {
+    const w = Math.min(s * 0.72, Math.min(vw.value, vh.value) * 0.6)
+    const h = w * (400 / 540)
+    const x = Math.max(vw.value / 2, vw.value - s * 0.33)
+    const y = Math.max(vh.value / 2, vh.value - s * 0.31)
+    box = { left: x - w / 2, top: y - h / 2, width: w, height: h }
+  }
+  return {
+    width: `${box.width}px`,
+    height: `${box.height}px`,
+    right: `${vw.value - box.left - box.width}px`,
+    bottom: `${vh.value - box.top - box.height}px`,
+  }
 })
 
 // Use the visual viewport where available: on phones it tracks the browser bar showing/hiding
@@ -139,6 +155,8 @@ onMounted(() => {
   window.addEventListener("resize", onResize, { passive: true })
   window.visualViewport?.addEventListener("resize", onResize, { passive: true })
   scheduleBreathing(0)
+  // Fetch the destination page's code now, so the turn doesn't stall on a network request
+  preloadRouteComponents(props.to)
 })
 onBeforeUnmount(() => {
   window.removeEventListener("resize", onResize)
@@ -233,6 +251,17 @@ onBeforeUnmount(() => {
 .curl__eye {
   position: absolute;
   overflow: visible;
+}
+
+/* Revealed content (default eye or slot) eases with the curl, except while it's set per frame */
+.curl__reveal > :deep(*) {
+  transition-property: width, height, right, bottom;
+  transition-duration: 0.6s;
+  transition-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.curl.is-dragging .curl__reveal > :deep(*),
+.curl.is-breathing .curl__reveal > :deep(*) {
+  transition: none;
 }
 
 /* Upper-left triangle: the back of the page, folded over */
