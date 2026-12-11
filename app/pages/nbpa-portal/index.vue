@@ -141,6 +141,14 @@ function trackCtaClick(label, destination) {
             <span class="casestudy__stat-value">8</span>
             <span class="casestudy__stat-label">Backend Integrations</span>
           </div>
+          <div class="casestudy__stat">
+            <span class="casestudy__stat-value">97%</span>
+            <span class="casestudy__stat-label">Player Adoption</span>
+          </div>
+          <div class="casestudy__stat">
+            <span class="casestudy__stat-value">$180M+</span>
+            <span class="casestudy__stat-label">Annual Group Licensing Payouts Enabled</span>
+          </div>
         </div>
       </section>
 
@@ -396,16 +404,20 @@ function trackCtaClick(label, destination) {
         <h3>NBPA Portal</h3>
         <div class="casestudy__stats" style="margin-bottom: 2rem;">
           <div class="casestudy__stat">
-            <span class="casestudy__stat-value">95%</span>
-            <span class="casestudy__stat-label">Active Players Signed Up</span>
+            <span class="casestudy__stat-value">97%</span>
+            <span class="casestudy__stat-label">Player Adoption</span>
           </div>
           <div class="casestudy__stat">
             <span class="casestudy__stat-value">98%</span>
-            <span class="casestudy__stat-label">Certified Agents Signed Up</span>
+            <span class="casestudy__stat-label">Certified-Agent Adoption</span>
           </div>
           <div class="casestudy__stat">
-            <span class="casestudy__stat-value">100%</span>
-            <span class="casestudy__stat-label">Group Licensing Paid, a First for the NBPA</span>
+            <span class="casestudy__stat-value">$180M+</span>
+            <span class="casestudy__stat-label">Annual Group Licensing Payouts Enabled</span>
+          </div>
+          <div class="casestudy__stat">
+            <span class="casestudy__stat-value">95%</span>
+            <span class="casestudy__stat-label">Compliance Rate Within 6 Months of Launch</span>
           </div>
         </div>
         <p>
@@ -436,8 +448,8 @@ function trackCtaClick(label, destination) {
             <span class="casestudy__stat-label">Departments Powered: Player Experience, Communications, Legal, Finance</span>
           </div>
           <div class="casestudy__stat">
-            <span class="casestudy__stat-value">4,200+</span>
-            <span class="casestudy__stat-label">Quality Touch Points Delivered (FY26)</span>
+            <span class="casestudy__stat-value">1st</span>
+            <span class="casestudy__stat-label">End-to-End View of Services Delivered to Each Player</span>
           </div>
         </div>
         <p>
@@ -509,6 +521,7 @@ function trackCtaClick(label, destination) {
         <div class="casestudy__footer-links">
           <a href="/contact" @click="trackCtaClick('Contact (footer)', '/contact')">Contact</a>
         </div>
+        <NextProject current="/nbpa-portal" />
         <a class="casestudy__back" href="/">&larr; davebokil.com</a>
       </section>
     </div>

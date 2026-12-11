@@ -29,51 +29,8 @@ useHead({
   ],
 })
 
-// --- Hovering a letter repaints the page in a soft, mid-tone colour
-const DEFAULT_BG = "peachpuff"
-const letters = [
-  { c: "D", bg: "#f7c5bb" }, // blush
-  { c: "A", bg: "#f3dc9c" }, // butter
-  { c: "V", bg: "#c6dfc1" }, // sage
-  { c: "E", bg: "#c3d6ea" }, // powder blue
-  { c: "B", bg: "#dccbe8" }, // lilac
-  { c: "O", bg: "#b8e0d6" }, // mint
-  { c: "K", bg: "#f2c4d6" }, // rose
-  { c: "I", bg: "#e6d3b3" }, // oat
-  { c: "L", bg: "#f6c9a4" }, // apricot
-]
-const bg = ref(DEFAULT_BG)
-
-// --- Idle nudge: every few seconds a random letter wiggles to invite a hover.
-// Stops once the visitor has hovered a letter (they've found it).
-const nudged = ref(-1)
-const interacted = ref(false)
-let nudgeTimer = 0
-let nudgeResetTimer = 0
-function scheduleNudge() {
-  nudgeTimer = setTimeout(() => {
-    if (interacted.value) return
-    let i
-    do i = Math.floor(Math.random() * letters.length)
-    while (i === nudged.value)
-    nudged.value = i
-    nudgeResetTimer = setTimeout(() => (nudged.value = -1), 500)
-    scheduleNudge()
-  }, 2500 + Math.random() * 3000)
-}
-function onLetterEnter(l) {
-  bg.value = l.bg
-  interacted.value = true
-  nudged.value = -1
-}
-onMounted(() => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-  scheduleNudge()
-})
-onBeforeUnmount(() => {
-  clearTimeout(nudgeTimer)
-  clearTimeout(nudgeResetTimer)
-})
+// --- Hovering a wordmark letter repaints the page in a soft, mid-tone colour (see WiggleWord)
+const bg = ref("peachpuff")
 
 // --- Fit the wordmark and tagline exactly to the viewport width
 const wordmark = ref(null)
@@ -106,9 +63,23 @@ function fitToWidth(el, fill = 1) {
   el.style.marginLeft = `${-gaps.left * scale}px` // pull the first glyph's ink flush left
 }
 function fitAll() {
-  fitToWidth(wordmark.value)
+  fitToWidth(wordmark.value?.$el)
   fitToWidth(tagline.value, 0.97) // italic: a touch narrower so the slant doesn't crowd the edge
 }
+// --- The page curl belongs to the hero: tuck it away once the visitor is reading the work list
+const { trackEvent } = useTrackEvent()
+const hero = ref(null)
+const heroInView = ref(true)
+let heroObserver = null
+onMounted(() => {
+  heroObserver = new IntersectionObserver(
+    ([entry]) => (heroInView.value = entry.intersectionRatio >= 0.6),
+    { threshold: [0, 0.6, 1] },
+  )
+  heroObserver.observe(hero.value)
+})
+onBeforeUnmount(() => heroObserver?.disconnect())
+
 // --- Warm up /psych's display font after load, so its lettering doesn't swap in after the
 // page turn. Added from JS rather than useHead so it never blocks this page's first render.
 const PSYCH_FONT = "https://fonts.googleapis.com/css2?family=Shrikhand&display=swap"
@@ -130,40 +101,58 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
 
 <template>
   <main class="home" :style="{ backgroundColor: bg }">
-    <SiteNav />
+    <SiteNav light />
+    <section ref="hero" class="hero">
     <div class="wordmark-wrap">
-      <h1 ref="wordmark" class="wordmark" aria-label="Dave Bokil">
-        <span
-          v-for="(l, i) in letters"
-          :key="i"
-          class="wordmark__letter"
-          :class="{ 'is-nudged': nudged === i }"
-          aria-hidden="true"
-          @pointerenter="onLetterEnter(l)"
-        >{{ l.c }}</span>
-      </h1>
+      <WiggleWord ref="wordmark" tag="h1" class="wordmark" text="DAVEBOKIL" label="Dave Bokil" @color="bg = $event" />
     </div>
     <div class="content">
       <!-- <h2 ref="tagline" class="content__title__em"><em>Technical Product Owner</em></h2> -->
       <!-- <p class="content__text">{{ description }}</p> -->
       <p class="content__text">Formerly a Software Engineer. <br>Currently <i>Director of Digital Products</i> at the
         <a href="https://www.nbpa.com/" target="_blank" rel="noreferrer">National Basketball Players Association</a>.</p>
+      <a class="content__cue" href="#work" @click="trackEvent('work_cue_click', 'home', 'Selected work', '#work')">Selected work <span aria-hidden="true">&darr;</span></a>
     </div>
-    <PageCurl to="/psych" :bg="bg" :landing="psychEyeBox" />
+    </section>
+    <WorkList />
+    <PageCurl to="/psych" :bg="bg" :landing="psychEyeBox" :away="!heroInView" :breathe-delay="6000" />
   </main>
 </template>
 
 <style scoped>
 /* Peachpuff canvas (recoloured by the wordmark letters), black type, one massive wordmark as the floor of the page */
 .home {
-  min-height: 100vh;
-  min-height: 100dvh; /* mobile: match the visible screen so the page doesn't scroll under the browser bar */
+  position: relative;
   overflow-x: clip; /* trailing side bearing of the last glyph may extend past the edge */
-  display: flex;
-  flex-direction: column;
   background-color: peachpuff;
   transition: background-color 0.5s ease;
   color: #000;
+}
+
+/* The first screen: wordmark + bio pinned to the bottom of the viewport */
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh; /* mobile: match the visible screen so the page doesn't scroll under the browser bar */
+  display: flex;
+  flex-direction: column;
+}
+
+:global(html:has(.home)) {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html:has(.home)) {
+    scroll-behavior: auto;
+  }
+}
+
+.content__cue {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
 }
 
 /* --- Type hierarchy (per brief): 900 is reserved for the wordmark; everything below is 400,
@@ -241,58 +230,12 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
   padding-bottom: 0.02em;
 }
 
-/* Each letter wiggles a little on hover to hint that it does something */
-.wordmark__letter {
-  display: inline-block;
-  cursor: default;
-  transform-origin: 50% 80%;
-}
-
-.wordmark__letter:hover,
-.wordmark__letter.is-nudged {
-  animation: wiggle 0.45s ease-in-out;
-}
-
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: rotate(0) translateY(0);
+/* Nav: scrolls away with the hero instead of floating over the work list */
+@media screen and (min-width: 53em) {
+  .home :deep(.frame) {
+    position: absolute;
+    height: 100vh;
+    height: 100dvh;
   }
-  20% {
-    transform: rotate(-4deg) translateY(-1%);
-  }
-  40% {
-    transform: rotate(3deg);
-  }
-  60% {
-    transform: rotate(-2deg);
-  }
-  80% {
-    transform: rotate(1deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wordmark__letter:hover,
-  .wordmark__letter.is-nudged {
-    animation: none;
-  }
-}
-
-/* Nav: black on the light background */
-.home :deep(.frame a),
-.home :deep(.frame__links__dropdown-trigger) {
-  color: #000;
-}
-
-.home :deep(.frame a:hover),
-.home :deep(.frame__links__dropdown-trigger:hover) {
-  color: #555;
-}
-
-.home :deep(.frame__links__submenu::before),
-.home :deep(.frame__links__submenu-item::after),
-.home :deep(.frame__links__submenu-item::before) {
-  background: rgba(0, 0, 0, 0.5);
 }
 </style>

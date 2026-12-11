@@ -448,6 +448,7 @@ function trackCtaClick(label, destination) {
           <a href="/reve-model-1/privacy-policy" @click="trackCtaClick('Privacy Policy (footer)', '/reve-model-1/privacy-policy')">Privacy Policy</a>
           <a href="/contact" @click="trackCtaClick('Contact (footer)', '/contact')">Contact</a>
         </div>
+        <NextProject current="/reve-model-1" />
         <a class="casestudy__back" href="/">&larr; davebokil.com</a>
       </section>
     </div>

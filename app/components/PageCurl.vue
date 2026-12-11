@@ -10,6 +10,10 @@ const props = defineProps({
   // Optional (vw, vh) => { left, top, width, height }: where the revealed content sits on the
   // destination page. While turning, the content grows into that box so the swap is seamless.
   landing: { type: Function, default: null },
+  // Tuck the corner away (e.g. once the visitor has scrolled past the hero)
+  away: { type: Boolean, default: false },
+  // Hold off the idle breathing (ms) so the corner doesn't compete for the first glance
+  breatheDelay: { type: Number, default: 0 },
 })
 
 const route = useRoute()
@@ -154,7 +158,7 @@ onMounted(() => {
   onResize()
   window.addEventListener("resize", onResize, { passive: true })
   window.visualViewport?.addEventListener("resize", onResize, { passive: true })
-  scheduleBreathing(0)
+  scheduleBreathing(props.breatheDelay)
   // Fetch the destination page's code now, so the turn doesn't stall on a network request
   preloadRouteComponents(props.to)
 })
@@ -171,7 +175,9 @@ onBeforeUnmount(() => {
   <button
     type="button"
     class="curl"
-    :class="{ 'is-breathing': breathing, 'is-dragging': dragging }"
+    :class="{ 'is-breathing': breathing, 'is-dragging': dragging, 'is-away': away && !turning }"
+    :tabindex="away && !turning ? -1 : undefined"
+    :aria-hidden="away && !turning ? 'true' : undefined"
     :style="{ '--s': `${size}px`, '--page': bg, '--reveal': revealBg }"
     aria-label="Turn the page"
     @pointerenter="onEnter"
@@ -217,7 +223,10 @@ onBeforeUnmount(() => {
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  transition: width 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), height 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  transition:
+    width 0.6s cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 0.6s cubic-bezier(0.3, 0.7, 0.2, 1),
+    transform 0.4s ease;
   /* only the folded square is interactive, not the empty box around it */
   clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 0);
 }
@@ -227,9 +236,15 @@ onBeforeUnmount(() => {
   transition: none;
 }
 
-/* Idle breathing is set every frame from JS, so no transition while it runs */
+/* Idle breathing is set every frame from JS, so no size transition while it runs */
 .curl.is-breathing {
-  transition: none;
+  transition: transform 0.4s ease;
+}
+
+/* Slid off past the corner while it isn't wanted */
+.curl.is-away {
+  transform: translate(100%, 100%);
+  pointer-events: none;
 }
 
 .curl:focus-visible {

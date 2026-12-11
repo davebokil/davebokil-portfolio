@@ -109,6 +109,8 @@ while (dots.length < 90 && guard++ < 2000) {
   })
 }
 
+const { trackEvent } = useTrackEvent()
+
 // --- Interaction: iris follows the cursor, background parallax
 const iris = ref({ x: 0, y: 0 })
 const par = ref({ x: 0, y: 0 })
@@ -229,6 +231,13 @@ onBeforeUnmount(() => {
       <PsychEye :iris="iris" :colors="C" />
     </svg>
 
+    <!-- The poster is a detour: always offer the way back to the work -->
+    <a
+      class="psych__to-work"
+      href="/#work"
+      @click="trackEvent('psych_to_work_click', 'psych', 'Back to the work', '/#work')"
+    >Back to the work <span aria-hidden="true">&rarr;</span></a>
+
     <!-- Page curl back to the homepage: peachpuff + the wordmark underneath -->
     <PageCurl to="/" bg="#e1262c" reveal-bg="peachpuff">
       <template #default="{ boxStyle }">
@@ -340,6 +349,32 @@ onBeforeUnmount(() => {
   paint-order: stroke fill;
 }
 
+/* --- Way back to the work: poster lettering, bottom-left (the curl owns bottom-right) */
+.psych__to-work {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 60;
+  font-family: "Shrikhand", "Cooper Black", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.5px;
+  color: #f7d117;
+  text-decoration: none;
+  text-shadow: 0 2px 0 #120a0a;
+  transition: color 0.15s ease;
+  animation: psych-in 0.9s ease-out 0.3s both;
+}
+.psych__to-work:hover,
+.psych__to-work:focus-visible {
+  color: #8dc63f;
+}
+@media screen and (min-width: 53em) {
+  .psych__to-work {
+    left: 3rem;
+    bottom: 2.5rem;
+  }
+}
+
 /* --- Page curl back home: the homepage wordmark peeking out --- */
 .curl-home {
   position: absolute;
@@ -404,7 +439,8 @@ onBeforeUnmount(() => {
   .dot-pulse,
   .dot-spin,
   .psych__bg,
-  .name {
+  .name,
+  .psych__to-work {
     animation: none;
   }
   .name {

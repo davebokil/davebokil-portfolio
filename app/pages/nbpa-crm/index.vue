@@ -5,7 +5,7 @@ const pageUrl = `${siteUrl}/nbpa-crm`
 
 const title = "NBPA CRM: Case Study | Dave Bokil"
 const description =
-  "How I led the planning, build, and rollout of NBPA's Salesforce CRM, the system of record and internal operations platform behind the NBPA Portal mobile app, as Director of Digital Product at the NBPA."
+  "How I led the ground-up development of NBPA's Salesforce CRM, from concept to enterprise launch, giving the union its first end-to-end view of the services delivered to each NBA player, as Director of Digital Product at the NBPA."
 
 useSeoMeta({
   title,
@@ -46,10 +46,13 @@ function trackCtaClick(label, destination) {
         <p class="casestudy__eyebrow">Case Study</p>
         <h1 class="casestudy__title">NBPA CRM</h1>
         <p class="casestudy__dek">
-          The Salesforce system of record and internal operations platform behind
-          NBPA Portal: the backend the mobile app reads from and writes to, and the
-          day-to-day system NBPA staff use to run Player Experience, Legal, Finance,
-          and Communications.
+          Led the ground-up development of NBPA's Salesforce CRM, from concept to
+          enterprise launch, designing personalized player journeys that gave the
+          union its first end-to-end view of the services delivered to each NBA
+          player, and replacing fragmented manual processes with one real-time,
+          automated platform. It's the system of record behind NBPA Portal and the
+          day-to-day system staff use to run Player Experience, Legal, Finance, and
+          Communications.
         </p>
         <p class="casestudy__meta">
           Role: Director of Digital Product &middot; Platform: Salesforce (Sales
@@ -346,8 +349,8 @@ function trackCtaClick(label, destination) {
             <span class="casestudy__stat-label">Org-Wide Launch, All Staff Onboarded</span>
           </div>
           <div class="casestudy__stat">
-            <span class="casestudy__stat-value">4,200+</span>
-            <span class="casestudy__stat-label">Quality Touch Points Delivered (FY26)</span>
+            <span class="casestudy__stat-value">1st</span>
+            <span class="casestudy__stat-label">End-to-End View of Services Delivered to Each Player</span>
           </div>
           <div class="casestudy__stat">
             <span class="casestudy__stat-value">200+</span>
@@ -363,10 +366,12 @@ function trackCtaClick(label, destination) {
           individual knowledge with a shared system of record.
         </p>
         <p>
-          The most significant outcome is visibility the NBPA never had before.
-          Quality Touch Points are tracked org-wide, over 4,200 delivered this
-          fiscal year alone, and staff can open a player's profile and see the
-          full picture of service delivered to them: foundation setup, facility
+          The most significant outcome is visibility the NBPA never had before:
+          for the first time, the union has an end-to-end view of the services
+          delivered to each player. Personalized player journeys tie every
+          interaction together, Quality Touch Points are tracked org-wide (over
+          4,200 this fiscal year), and staff can open a player's profile and see
+          the full picture of service delivered to them: foundation setup, facility
           usage, fine arbitration, financial audits, and more. That's the first
           meaningful layer of institutional data in the union's history.
         </p>
@@ -419,6 +424,7 @@ function trackCtaClick(label, destination) {
             Contact
           </a>
         </div>
+        <NextProject current="/nbpa-crm" />
         <a class="casestudy__back" href="/">&larr; davebokil.com</a>
       </section>
     </div>

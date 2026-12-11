@@ -6,7 +6,7 @@ const poeltlUrl = "https://poeltl.nbpa.com"
 
 const title = "Poeltl: Case Study | Dave Bokil"
 const description =
-  "How I led the full product relaunch of Poeltl, an NBPA-acquired daily NBA guessing game, scaling it to nearly 900K monthly page views across 190+ countries, as Director of Digital Product at the NBPA."
+  "How I led the full product relaunch of Poeltl, an NBPA-acquired daily NBA guessing game, growing it to a peak of ~800K monthly active users, 9.4M+ lifetime users and 21M+ page views across 24 months, as Director of Digital Product at the NBPA."
 
 useSeoMeta({
   title,
@@ -48,8 +48,9 @@ function trackCtaClick(label, destination) {
         <h1 class="casestudy__title">Poeltl</h1>
         <p class="casestudy__dek">
           Daily NBA Guessing Game. Led the full product relaunch of Poeltl, an
-          NBPA-acquired daily NBA guessing game, scaling it to nearly 900K monthly
-          page views across 190+ countries.
+          NBPA-acquired, Wordle-style daily NBA guessing game, growing it to a peak
+          of ~800K monthly active users and 9.4M+ lifetime users, with 21M+ page
+          views across 24 months.
         </p>
         <p class="casestudy__meta">
           Role: Director of Digital Product &middot; Company: NBPA &middot; 2024&ndash;2025
@@ -86,12 +87,16 @@ function trackCtaClick(label, destination) {
       <section class="casestudy__section">
         <div class="casestudy__stats">
           <div class="casestudy__stat">
-            <span class="casestudy__stat-value">365K</span>
-            <span class="casestudy__stat-label">Games / Month</span>
+            <span class="casestudy__stat-value">~800K</span>
+            <span class="casestudy__stat-label">Peak Monthly Active Users</span>
           </div>
           <div class="casestudy__stat">
-            <span class="casestudy__stat-value">895K</span>
-            <span class="casestudy__stat-label">Page Views / Month</span>
+            <span class="casestudy__stat-value">9.4M+</span>
+            <span class="casestudy__stat-label">Lifetime Users</span>
+          </div>
+          <div class="casestudy__stat">
+            <span class="casestudy__stat-value">21M+</span>
+            <span class="casestudy__stat-label">Page Views (24 Months)</span>
           </div>
           <div class="casestudy__stat">
             <span class="casestudy__stat-value">190+</span>
@@ -253,8 +258,9 @@ function trackCtaClick(label, destination) {
       <section class="casestudy__section">
         <h2>Impact</h2>
         <p>
-          The relaunched game scaled to 365,000 games played and 895,000 page
-          views per month, across 190+ countries. The built audience of 14,000
+          The relaunched game grew to a peak of ~800,000 monthly active users and
+          9.4M+ lifetime users across 190+ countries, driving 21M+ page views over
+          24 months. The built audience of 14,000
           email subscribers became a direct marketing channel for the NBPA, and
           Google Ad Manager monetization generated $30,000 in ad revenue in 2025 alone.
         </p>
@@ -281,6 +287,7 @@ function trackCtaClick(label, destination) {
             Contact
           </a>
         </div>
+        <NextProject current="/poeltl" />
         <a class="casestudy__back" href="/">&larr; davebokil.com</a>
       </section>
     </div>

@@ -22,6 +22,9 @@ useHead({
   link: [{ rel: "canonical", href: pageUrl }],
 })
 
+// Hovering a title letter repaints the page, like the homepage wordmark (see WiggleWord)
+const bg = ref("peachpuff")
+
 const form = reactive({ name: "", email: "", message: "" })
 const status = ref("idle") // idle | sending | success | error
 const errorMessage = ref("")
@@ -47,11 +50,12 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <main class="policy">
+  <main class="policy" :style="{ backgroundColor: bg }">
+    <SiteNav light />
     <div class="policy__wrap">
       <a class="policy__back" href="/">&larr; davebokil.com</a>
 
-      <h1 class="policy__title">Contact</h1>
+      <WiggleWord tag="h1" class="policy__title" text="CONTACT" label="Contact" @color="bg = $event" />
 
       <p>
 Got a question, a project in mind, or just want to say hello? Drop a message below and I'll get back to you soon.
@@ -87,11 +91,23 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
 </template>
 
 <style scoped>
+/* Peachpuff canvas (recoloured by the title letters) with black type, like the homepage */
 .policy {
   min-height: 100vh;
-  padding: 4rem 5vw 6rem;
+  min-height: 100dvh;
+  padding: 2rem 5vw 6rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  background-color: peachpuff;
+  transition: background-color 0.5s ease;
+  color: #000;
+}
+
+@media screen and (min-width: 53em) {
+  .policy {
+    padding-top: 9rem; /* clear the fixed nav */
+  }
 }
 
 .policy__wrap {
@@ -109,26 +125,27 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
 }
 
 .policy__title {
+  display: block;
   font-family: var(--font-sans);
   font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  line-height: 0.9;
+  font-size: min(18vw, 8.9rem); /* CONTACT spans the 42rem column */
+  line-height: 0.85;
   letter-spacing: -0.015em;
-  margin: 0 0 1.5rem;
+  white-space: nowrap;
+  margin: 0 0 2rem;
 }
 
 .policy p {
   margin: 0 0 1.25rem;
 }
 
-.policy a {
-  color: var(--color-link);
+.policy__wrap a {
+  color: #000;
   text-decoration: underline;
 }
 
-.policy a:hover {
-  color: var(--color-link-hover);
+.policy__wrap a:hover {
+  color: #555;
 }
 
 .policy__form {
@@ -155,10 +172,10 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
   font-weight: 400;
   text-transform: none;
   letter-spacing: normal;
-  color: var(--color-text);
+  color: #000;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
   padding: 0.5rem 0;
   resize: vertical;
 }
@@ -166,7 +183,7 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
 .policy__field input:focus,
 .policy__field textarea:focus {
   outline: none;
-  border-bottom-color: var(--color-text);
+  border-bottom-color: #000;
 }
 
 .policy__field input:disabled,
@@ -180,15 +197,17 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: -0.015em;
-  color: var(--color-text);
+  color: #000;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.6);
   padding: 0.65rem 1.5rem;
   cursor: pointer;
 }
 
 .policy__submit:hover:not(:disabled) {
-  border-color: var(--color-text);
+  color: #fff;
+  background: #000;
+  border-color: #000;
 }
 
 .policy__submit:disabled {
@@ -206,6 +225,6 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
 }
 
 .policy__status--error {
-  color: #ff8a8a;
+  color: #a3141a;
 }
 </style>
