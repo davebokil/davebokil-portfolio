@@ -25,7 +25,7 @@ Server routes read these through Nuxt runtime config:
 
 | Route | What it is |
 |-------|------------|
-| `/` | Homepage. The first screen is a full-width **DAVEBOKIL** wordmark on a peachpuff canvas: hovering each letter recolours the page, and letters wiggle on hover and idly nudge until first interaction. Below it, the **Selected work** list (case studies with summary, headline metric, role, year and tags, then Recognition and Side projects). A bottom-right page curl turns to `/psych`; it slides away once you scroll past the first screen. |
+| `/` | Homepage. The first screen is a full-width **DAVEBOKIL** wordmark on a peachpuff canvas: hovering each letter recolours the page, and letters wiggle on hover and idly nudge until first interaction. Below it, the **Selected work** list (case studies with summary, headline metric, role, year and tags, then Recognition and Side projects). A bottom-right page curl turns to `/psych`; on desktop it slides away once you scroll past the first screen, and on mobile it only appears at the very bottom of the page, below the work list. On mobile the intro follows the nav instead of filling the screen, so it stays clear of the browser's toolbar. |
 | `/psych` | Psychedelic poster take on the homepage: animated bands, spirals, and a blinking eye that follows the cursor. Has a "Back to the work" link to `/#work`; the page curl turns back home. Not indexed. |
 | `/nbpa-portal`, `/nbpa-crm`, `/poeltl`, `/g-league-vote` | Case studies; most sections sit behind `PasswordGate`. `/g-league-vote` isn't linked anywhere. |
 | `/reve-model-1` | REVE Model 1 iOS app case study (not gated), plus `/support` and `/privacy-policy` |

@@ -64,19 +64,39 @@ function fitToWidth(el, fill = 1) {
 function fitAll() {
   fitToWidth(wordmark.value?.$el)
 }
-// --- The page curl belongs to the hero: tuck it away once the visitor is reading the work list
+// --- Where the page curl shows. Desktop: with the hero, tucked away once the visitor is
+// reading the work list. Mobile: only at the very bottom of the page, below the work list,
+// so it never sits over the intro (the corner is small and the intro needs the room).
 const { trackEvent } = useTrackEvent()
 const hero = ref(null)
+const pageEnd = ref(null)
 const heroInView = ref(true)
-let heroObserver = null
+const atPageEnd = ref(false)
+const isMobile = ref(false)
+const curlAway = computed(() => (isMobile.value ? !atPageEnd.value : !heroInView.value))
+let observer = null
+let mobileQuery = null
+const onMobileChange = () => (isMobile.value = mobileQuery.matches)
 onMounted(() => {
-  heroObserver = new IntersectionObserver(
-    ([entry]) => (heroInView.value = entry.intersectionRatio >= 0.6),
+  mobileQuery = window.matchMedia("(max-width: 52.99em)") // the site's nav breakpoint (53em)
+  onMobileChange()
+  mobileQuery.addEventListener("change", onMobileChange)
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.target === hero.value) heroInView.value = e.intersectionRatio >= 0.6
+        else atPageEnd.value = e.isIntersecting
+      }
+    },
     { threshold: [0, 0.6, 1] },
   )
-  heroObserver.observe(hero.value)
+  observer.observe(hero.value)
+  observer.observe(pageEnd.value)
 })
-onBeforeUnmount(() => heroObserver?.disconnect())
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  mobileQuery?.removeEventListener("change", onMobileChange)
+})
 
 // --- Warm up /psych's display font after load, so its lettering doesn't swap in after the
 // page turn. Added from JS rather than useHead so it never blocks this page's first render.
@@ -111,7 +131,9 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
     </div>
     </section>
     <WorkList />
-    <PageCurl to="/psych" :bg="bg" :landing="psychEyeBox" :away="!heroInView" :breathe-delay="6000" />
+    <!-- Bottom of the page: on mobile the page curl appears once this is reached -->
+    <div ref="pageEnd" class="page-end" aria-hidden="true" />
+    <PageCurl to="/psych" :bg="bg" :landing="psychEyeBox" :away="curlAway" :breathe-delay="6000" />
   </main>
 </template>
 
@@ -128,9 +150,31 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
 /* The first screen: wordmark + bio pinned to the bottom of the viewport */
 .hero {
   min-height: 100vh;
-  min-height: 100dvh; /* mobile: match the visible screen so the page doesn't scroll under the browser bar */
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+/* Mobile: no full-screen hero. Pinning the intro to the bottom of a 100dvh screen hides it behind
+   Safari's floating toolbar and leaves a big gap under the nav, so let it flow right after the nav. */
+@media screen and (max-width: 52.99em) {
+  .hero {
+    min-height: 0;
+  }
+  .wordmark-wrap {
+    margin-top: 2.5rem;
+  }
+}
+
+/* Room at the very bottom for the page curl, which shows there on mobile */
+.page-end {
+  height: 1px;
+}
+
+@media screen and (max-width: 52.99em) {
+  .page-end {
+    height: 120px;
+  }
 }
 
 :global(html:has(.home)) {

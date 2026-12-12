@@ -81,7 +81,7 @@ const track = (p) => trackEvent("work_list_click", "work_list", p.title, p.href)
 /* Black on the homepage canvas; same type system as the hero: 900 for titles, 400 elsewhere */
 .work {
   color: #000;
-  padding: 6rem 5vw 8rem;
+  padding: 3rem 5vw 3rem;
 }
 
 @media screen and (min-width: 53em) {
