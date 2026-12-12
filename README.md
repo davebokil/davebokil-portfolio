@@ -42,6 +42,7 @@ Each linked case study ends with a "Next case study" link, cycling through the c
 ```
 app/
   assets/css/main.css      global styles, nav frame, shared typography
+  assets/css/casestudy.css styles shared by the case study pages (loaded per page as scoped CSS)
   components/
     SiteNav.vue            top navigation (Portfolio / Fun Stuff dropdowns, built from projects.js)
     WorkList.vue           homepage Selected work list

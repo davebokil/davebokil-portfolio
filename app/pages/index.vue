@@ -32,9 +32,8 @@ useHead({
 // --- Hovering a wordmark letter repaints the page in a soft, mid-tone colour (see WiggleWord)
 const bg = ref("peachpuff")
 
-// --- Fit the wordmark and tagline exactly to the viewport width
+// --- Fit the wordmark exactly to the viewport width
 const wordmark = ref(null)
-const tagline = ref(null)
 // Fonts leave a little empty space (side bearing) beside the first and last letters,
 // so fitting the text box alone leaves visible gaps at the edges. Measure the actual
 // ink of the first/last glyphs with a canvas and fit the ink to the width instead.
@@ -64,7 +63,6 @@ function fitToWidth(el, fill = 1) {
 }
 function fitAll() {
   fitToWidth(wordmark.value?.$el)
-  fitToWidth(tagline.value, 0.97) // italic: a touch narrower so the slant doesn't crowd the edge
 }
 // --- The page curl belongs to the hero: tuck it away once the visitor is reading the work list
 const { trackEvent } = useTrackEvent()
@@ -107,8 +105,6 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
       <WiggleWord ref="wordmark" tag="h1" class="wordmark" text="DAVEBOKIL" label="Dave Bokil" @color="bg = $event" />
     </div>
     <div class="content">
-      <!-- <h2 ref="tagline" class="content__title__em"><em>Technical Product Owner</em></h2> -->
-      <!-- <p class="content__text">{{ description }}</p> -->
       <p class="content__text">Formerly a Software Engineer. <br>Currently <i>Director of Digital Products</i> at the
         <a href="https://www.nbpa.com/" target="_blank" rel="noreferrer">National Basketball Players Association</a>.</p>
       <a class="content__cue" href="#work" @click="trackEvent('work_cue_click', 'home', 'Selected work', '#work')">Selected work <span aria-hidden="true">&darr;</span></a>
@@ -156,7 +152,7 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
 }
 
 /* --- Type hierarchy (per brief): 900 is reserved for the wordmark; everything below is 400,
-   tracked -0.015em. Three steps: wordmark (shout) > tagline (full-width 400) > bio (31px heading).
+   tracked -0.015em. Two steps: wordmark (shout) > bio (31px heading).
    Spacing uses the 20px element gap. */
 .content {
   flex: none;
@@ -164,23 +160,6 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
   justify-content: flex-start;
   min-height: 0;
   padding: 20px 0 40px;
-}
-
-.content__title__em {
-  font-family: inherit;
-  font-size: 3.3vw; /* pre-JS estimate; sized in JS to span the full width */
-  line-height: 1;
-  letter-spacing: -0.015em;
-  text-transform: none;
-  white-space: nowrap;
-  max-width: none;
-  margin: 0 0 20px;
-}
-
-.content__title__em,
-.content__title__em em {
-  font-style: italic;
-  font-weight: 400;
 }
 
 .content__text {

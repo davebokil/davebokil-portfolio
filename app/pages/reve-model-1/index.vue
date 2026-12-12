@@ -455,56 +455,9 @@ function trackCtaClick(label, destination) {
   </main>
 </template>
 
+<style scoped src="../../assets/css/casestudy.css"></style>
+
 <style scoped>
-.casestudy__wrap {
-  width: 100%;
-  max-width: 64rem;
-  line-height: 1.6;
-}
-
-.casestudy__back {
-  display: inline-block;
-  margin-bottom: 3rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  font-size: 0.85rem;
-}
-
-.casestudy__hero {
-  margin-bottom: 4rem;
-}
-
-.casestudy__heading {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.casestudy__icon {
-  border-radius: 22%;
-  flex-shrink: 0;
-  width: clamp(3.5rem, 8vw, 5.5rem);
-  height: clamp(3.5rem, 8vw, 5.5rem);
-}
-
-.casestudy__eyebrow {
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  font-size: 0.85rem;
-  opacity: 0.7;
-  margin: 0 0 0.75rem;
-}
-
-.casestudy__title {
-  font-family: var(--font-sans);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(2.5rem, 8vw, 5rem);
-  line-height: 0.9;
-  letter-spacing: -0.015em;
-  margin: 0 0 1rem;
-}
-
 .casestudy__dek {
   font-size: 1.15rem;
   max-width: 64rem;
@@ -514,120 +467,6 @@ function trackCtaClick(label, destination) {
 .casestudy__meta {
   opacity: 0.7;
   margin: 0 0 2rem;
-}
-
-.casestudy__cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-
-.casestudy__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: inherit;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  color: var(--color-text);
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  padding: 0.65rem 1.5rem;
-  cursor: pointer;
-}
-
-.casestudy__button:hover {
-  border-color: var(--color-text);
-  color: var(--color-text);
-}
-
-.casestudy__badge-link {
-  display: inline-flex;
-  align-items: center;
-}
-
-.casestudy__badge {
-  display: block;
-  height: 50px;
-  width: auto;
-}
-
-.casestudy__section {
-  margin: 4rem 0;
-}
-
-.casestudy h2 {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 1.4rem;
-  text-transform: uppercase;
-  margin: 0 0 1.25rem;
-}
-
-.casestudy h3 {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 1.05rem;
-  margin: 0 0 0.4rem;
-}
-
-.casestudy p {
-  margin: 0 0 1.25rem;
-}
-
-.casestudy strong {
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.casestudy ul {
-  margin: 0 0 1.25rem;
-  padding-left: 1.25rem;
-}
-
-.casestudy li {
-  margin: 0.35rem 0;
-}
-
-.casestudy a {
-  color: var(--color-link);
-  text-decoration: underline;
-}
-
-.casestudy a:hover {
-  color: var(--color-link-hover);
-}
-
-.casestudy a.casestudy__button {
-  text-decoration: none;
-  color: var(--color-text);
-}
-
-.casestudy a.casestudy__button:hover {
-  color: var(--color-text);
-}
-
-.casestudy__footer a {
-  text-decoration: none;
-}
-
-.casestudy__footer a:hover {
-  text-decoration: underline;
-}
-
-.casestudy__placeholder {
-  border: 1px dashed rgba(255, 255, 255, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  aspect-ratio: 16 / 9;
-  font-size: 0.8rem;
-  opacity: 0.6;
-  padding: 1rem;
 }
 
 .casestudy__hero-shots {
@@ -655,54 +494,6 @@ function trackCtaClick(label, destination) {
   }
 }
 
-.casestudy__stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 1.5rem;
-}
-
-.casestudy__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.casestudy__stat-value {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.casestudy__stat-label {
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  font-size: 0.75rem;
-  opacity: 0.7;
-}
-
-.casestudy__process {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 2rem;
-}
-
-.casestudy__process-step {
-  display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: 1rem;
-  align-items: start;
-}
-
-.casestudy__process-number {
-  font-family: var(--font-sans);
-  font-size: 1.5rem;
-  line-height: 1.05;
-  opacity: 0.5;
-  font-weight: 400;
-}
-
 .casestudy__highlight {
   border: 1px solid rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.04);
@@ -715,36 +506,6 @@ function trackCtaClick(label, destination) {
 
 .casestudy__ai-list {
   padding-left: 1.25rem;
-}
-
-.casestudy__features {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem 2.5rem;
-}
-
-@media screen and (min-width: 40em) {
-  .casestudy__features {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media screen and (min-width: 60em) {
-  .casestudy__features {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.casestudy__feature .casestudy__placeholder {
-  margin-bottom: 1rem;
-}
-
-.casestudy__shot {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-  margin-bottom: 1rem;
 }
 
 .casestudy__video-gallery {
@@ -794,14 +555,6 @@ function trackCtaClick(label, destination) {
   gap: 0.75rem;
 }
 
-.casestudy__tag {
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 0.35rem 0.9rem;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-}
-
 .casestudy__disclaimer {
   font-size: 0.85rem;
   font-style: normal;
@@ -809,32 +562,4 @@ function trackCtaClick(label, destination) {
   margin-top: 1rem;
 }
 
-.casestudy__footer {
-  margin-top: 5rem;
-  padding-top: 3rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
-.casestudy__footer .casestudy__back {
-  margin: 0;
-}
-
-.casestudy__footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  font-size: 0.85rem;
-}
-
-@media screen and (max-width: 52.99em) {
-  .casestudy__process-step {
-    grid-template-columns: 2.5rem 1fr;
-  }
-}
 </style>

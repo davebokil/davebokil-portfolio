@@ -26,6 +26,8 @@ useSeoMeta({
 
 useHead({
   link: [{ rel: "canonical", href: pageUrl }],
+  // Not linked from the site (hidden in SiteNav / projects.js): keep it out of search results
+  meta: [{ name: "robots", content: "noindex" }],
 })
 
 const { trackEvent } = useTrackEvent()
@@ -126,43 +128,9 @@ function trackCtaClick(label, destination) {
   </main>
 </template>
 
+<style scoped src="../../assets/css/casestudy.css"></style>
+
 <style scoped>
-.casestudy__wrap {
-  width: 100%;
-  max-width: 64rem;
-  line-height: 1.6;
-}
-
-.casestudy__back {
-  display: inline-block;
-  margin-bottom: 3rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  font-size: 0.85rem;
-}
-
-.casestudy__hero {
-  margin-bottom: 4rem;
-}
-
-.casestudy__eyebrow {
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  font-size: 0.85rem;
-  opacity: 0.7;
-  margin: 0 0 0.75rem;
-}
-
-.casestudy__title {
-  font-family: var(--font-sans);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(2.5rem, 8vw, 5rem);
-  line-height: 0.9;
-  letter-spacing: -0.015em;
-  margin: 0 0 1rem;
-}
-
 .casestudy__dek {
   font-size: 1.15rem;
   max-width: 42rem;
@@ -174,76 +142,6 @@ function trackCtaClick(label, destination) {
   margin: 0 0 1.5rem;
 }
 
-.casestudy__cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-
-.casestudy__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: inherit;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  color: var(--color-text);
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  padding: 0.65rem 1.5rem;
-  cursor: pointer;
-}
-
-.casestudy__button:hover {
-  border-color: var(--color-text);
-  color: var(--color-text);
-}
-
-.casestudy__section {
-  margin: 4rem 0;
-}
-
-.casestudy h2 {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 1.4rem;
-  text-transform: uppercase;
-  margin: 0 0 1.25rem;
-}
-
-.casestudy p {
-  margin: 0 0 1.25rem;
-}
-
-.casestudy a {
-  color: var(--color-link);
-  text-decoration: underline;
-}
-
-.casestudy a:hover {
-  color: var(--color-link-hover);
-}
-
-.casestudy a.casestudy__button {
-  text-decoration: none;
-  color: var(--color-text);
-}
-
-.casestudy a.casestudy__button:hover {
-  color: var(--color-text);
-}
-
-.casestudy__footer a {
-  text-decoration: none;
-}
-
-.casestudy__footer a:hover {
-  text-decoration: underline;
-}
-
 .casestudy__tags {
   display: flex;
   flex-wrap: wrap;
@@ -251,25 +149,4 @@ function trackCtaClick(label, destination) {
   margin-bottom: 1.5rem;
 }
 
-.casestudy__tag {
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 0.35rem 0.9rem;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-}
-
-.casestudy__footer {
-  margin-top: 5rem;
-  padding-top: 3rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5rem;
-}
-
-.casestudy__footer .casestudy__back {
-  margin: 0;
-}
 </style>

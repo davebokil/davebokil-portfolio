@@ -215,26 +215,6 @@ main {
     margin: 0 0 0rem 0;
     max-width: 80rem;
 }
-.content__title__em {
-    font-size: clamp(2rem, 9vw, 5rem);
-    text-transform: uppercase;
-    line-height: 0.8;
-    font-family: var(--font-sans);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    margin: 0 0 15rem 0;
-    max-width: 80rem;
-}
-.content__title-404 {
-    font-size: clamp(2rem, 10vw, 9rem);
-    text-transform: uppercase;
-    line-height: 0.8;
-    font-family: var(--font-sans);
-    font-weight: 900;
-    letter-spacing: -0.015em;
-    margin: 0 0 15rem 0;
-    max-width: 80rem;
-}
 
 .content__title span {
     white-space: nowrap;
@@ -249,17 +229,6 @@ main {
 .content__title em {
     display: block;
     font-weight: 400;
-}
-
-.grid-container {
-    width: 90%;
-    margin: auto;
-    display: grid;
-    grid-template-columns: auto auto auto  auto;
-}
-
-.grid-item {
-    text-align: center;
 }
 
 .content a {
@@ -318,12 +287,6 @@ main {
         padding: 3rem;
         padding-top: 8rem;
         min-height: 100vh;
-    }
-}
-
-@media screen and (max-height: 1000px){
-    .content__title__em {
-        margin-bottom: 3rem;
     }
 }
 
