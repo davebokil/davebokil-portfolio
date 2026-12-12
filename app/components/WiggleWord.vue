@@ -3,17 +3,7 @@
 // colour, emitted as `color` when the pointer enters it. Letters wiggle on hover, and until the
 // visitor's first hover a random letter wiggles every few seconds to invite one.
 // Used by the homepage wordmark and the contact page title.
-const PALETTE = [
-  "#f7c5bb", // blush
-  "#f3dc9c", // butter
-  "#c6dfc1", // sage
-  "#c3d6ea", // powder blue
-  "#dccbe8", // lilac
-  "#b8e0d6", // mint
-  "#f2c4d6", // rose
-  "#e6d3b3", // oat
-  "#f6c9a4", // apricot
-]
+import { PALETTE } from "~/composables/usePageColor"
 
 const props = defineProps({
   text: { type: String, required: true },

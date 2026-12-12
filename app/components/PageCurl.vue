@@ -10,7 +10,7 @@ const props = defineProps({
   // Optional (vw, vh) => { left, top, width, height }: where the revealed content sits on the
   // destination page. While turning, the content grows into that box so the swap is seamless.
   landing: { type: Function, default: null },
-  // Tuck the corner away (e.g. once the visitor has scrolled past the hero)
+  // Tuck the corner away (e.g. until the visitor reaches the bottom of the page)
   away: { type: Boolean, default: false },
   // Hold off the idle breathing (ms) so the corner doesn't compete for the first glance
   breatheDelay: { type: Number, default: 0 },

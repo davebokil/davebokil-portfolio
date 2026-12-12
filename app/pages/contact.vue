@@ -23,7 +23,7 @@ useHead({
 })
 
 // Hovering a title letter repaints the page, like the homepage wordmark (see WiggleWord)
-const bg = ref("peachpuff")
+const bg = usePageColor()
 
 const form = reactive({ name: "", email: "", message: "" })
 const status = ref("idle") // idle | sending | success | error

@@ -30,7 +30,8 @@ useHead({
 })
 
 // --- Hovering a wordmark letter repaints the page in a soft, mid-tone colour (see WiggleWord)
-const bg = ref("peachpuff")
+// Starts on a random palette colour each load (see usePageColor)
+const bg = usePageColor()
 
 // --- Fit the wordmark exactly to the viewport width
 const wordmark = ref(null)
@@ -64,39 +65,18 @@ function fitToWidth(el, fill = 1) {
 function fitAll() {
   fitToWidth(wordmark.value?.$el)
 }
-// --- Where the page curl shows. Desktop: with the hero, tucked away once the visitor is
-// reading the work list. Mobile: only at the very bottom of the page, below the work list,
-// so it never sits over the intro (the corner is small and the intro needs the room).
+// --- Where the page curl shows: only at the very bottom of the page, below the work list,
+// so it never sits over the intro or the work list.
 const { trackEvent } = useTrackEvent()
-const hero = ref(null)
 const pageEnd = ref(null)
-const heroInView = ref(true)
 const atPageEnd = ref(false)
-const isMobile = ref(false)
-const curlAway = computed(() => (isMobile.value ? !atPageEnd.value : !heroInView.value))
+const curlAway = computed(() => !atPageEnd.value)
 let observer = null
-let mobileQuery = null
-const onMobileChange = () => (isMobile.value = mobileQuery.matches)
 onMounted(() => {
-  mobileQuery = window.matchMedia("(max-width: 52.99em)") // the site's nav breakpoint (53em)
-  onMobileChange()
-  mobileQuery.addEventListener("change", onMobileChange)
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.target === hero.value) heroInView.value = e.intersectionRatio >= 0.6
-        else atPageEnd.value = e.isIntersecting
-      }
-    },
-    { threshold: [0, 0.6, 1] },
-  )
-  observer.observe(hero.value)
+  observer = new IntersectionObserver(([e]) => (atPageEnd.value = e.isIntersecting))
   observer.observe(pageEnd.value)
 })
-onBeforeUnmount(() => {
-  observer?.disconnect()
-  mobileQuery?.removeEventListener("change", onMobileChange)
-})
+onBeforeUnmount(() => observer?.disconnect())
 
 // --- Warm up /psych's display font after load, so its lettering doesn't swap in after the
 // page turn. Added from JS rather than useHead so it never blocks this page's first render.
@@ -120,7 +100,7 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
 <template>
   <main class="home" :style="{ backgroundColor: bg }">
     <SiteNav light />
-    <section ref="hero" class="hero">
+    <section class="hero">
     <div class="wordmark-wrap">
       <WiggleWord ref="wordmark" tag="h1" class="wordmark" text="DAVEBOKIL" label="Dave Bokil" @color="bg = $event" />
     </div>
@@ -131,14 +111,14 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
     </div>
     </section>
     <WorkList />
-    <!-- Bottom of the page: on mobile the page curl appears once this is reached -->
+    <!-- Bottom of the page: the page curl appears once this is reached -->
     <div ref="pageEnd" class="page-end" aria-hidden="true" />
     <PageCurl to="/psych" :bg="bg" :landing="psychEyeBox" :away="curlAway" :breathe-delay="6000" />
   </main>
 </template>
 
 <style scoped>
-/* Peachpuff canvas (recoloured by the wordmark letters), black type, one massive wordmark as the floor of the page */
+/* Palette-coloured canvas (random per load, recoloured by the wordmark letters), black type, one massive wordmark as the floor of the page */
 .home {
   position: relative;
   overflow-x: clip; /* trailing side bearing of the last glyph may extend past the edge */
@@ -166,9 +146,9 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
   }
 }
 
-/* Room at the very bottom for the page curl, which shows there on mobile */
+/* Room at the very bottom for the page curl, which only shows there (and lifts to 150px on hover) */
 .page-end {
-  height: 1px;
+  height: 160px;
 }
 
 @media screen and (max-width: 52.99em) {
