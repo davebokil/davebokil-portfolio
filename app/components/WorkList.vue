@@ -14,7 +14,7 @@ const track = (p) => trackEvent("work_list_click", "work_list", p.title, p.href)
 
 <template>
   <section id="work" class="work" aria-labelledby="work-title">
-    <h2 id="work-title" class="work__heading">Selected work</h2>
+    <h2 id="work-title" class="work__heading">Selected recent work</h2>
     <ul class="work__list">
       <li v-for="p in work" :key="p.href" class="work__item">
         <a

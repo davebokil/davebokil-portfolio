@@ -107,12 +107,12 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
     <div class="content">
       <p class="content__text">Formerly a Software Engineer. <br>Currently <i>Director of Digital Products</i> at the
         <a href="https://www.nbpa.com/" target="_blank" rel="noreferrer">National Basketball Players Association</a>.</p>
-      <a class="content__cue" href="#work" @click="trackEvent('work_cue_click', 'home', 'Selected work', '#work')">Selected work <span aria-hidden="true">&darr;</span></a>
+      <a class="content__cue" href="#work" @click="trackEvent('work_cue_click', 'home', 'Selected work', '#work')">Selected recent work <span aria-hidden="true">&darr;</span></a>
     </div>
     </section>
     <WorkList />
     <!-- Bottom of the page: the page curl appears once this is reached -->
-    <div ref="pageEnd" class="page-end" aria-hidden="true" />
+    <div ref="pageEnd" class="page-end"><SiteFooter /></div>
     <PageCurl to="/psych" :bg="bg" :landing="psychEyeBox" :away="curlAway" :breathe-delay="6000" />
   </main>
 </template>
@@ -149,6 +149,8 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
 /* Room at the very bottom for the page curl, which only shows there (and lifts to 150px on hover) */
 .page-end {
   height: 160px;
+  display: flex;
+  align-items: flex-end;
 }
 
 @media screen and (max-width: 52.99em) {

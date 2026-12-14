@@ -85,6 +85,7 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
         </p>
       </form>
     </div>
+    <SiteFooter class="contact-footer" />
   </main>
 </template>
 
@@ -93,7 +94,7 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
 .policy {
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 2rem 5vw 6rem;
+  padding: 2rem 5vw 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -106,6 +107,13 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
   .policy {
     padding-top: 9rem; /* clear the nav, which overlays the top of the page */
   }
+}
+
+/* Footer spans the page edge to edge, lining up with the nav (cancels the side padding) */
+.contact-footer {
+  align-self: stretch;
+  margin: auto -5vw 0;
+  padding-top: 6rem;
 }
 
 .policy__wrap {

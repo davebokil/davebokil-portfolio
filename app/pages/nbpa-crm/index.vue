@@ -427,6 +427,7 @@ function trackCtaClick(label, destination) {
       </section>
     </div>
   </main>
+  <SiteFooter solid />
 </template>
 
 <style scoped src="../../assets/css/casestudy.css"></style>

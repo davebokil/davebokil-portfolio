@@ -120,6 +120,7 @@ useHead({
       </p>
     </div>
   </main>
+  <SiteFooter solid />
 </template>
 
 <style scoped>
