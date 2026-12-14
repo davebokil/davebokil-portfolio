@@ -16,13 +16,13 @@ useSeoMeta({
   ogType: "website",
   ogUrl: pageUrl,
   // TODO: replace with a dedicated REVE Model 1 OG image once available
-  ogImage: `${siteUrl}/images/og-image.jpg`,
-  ogImageWidth: 1536,
-  ogImageHeight: 1024,
+  ogImage: `${siteUrl}/images/og-image.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   twitterCard: "summary_large_image",
   twitterTitle: title,
   twitterDescription: description,
-  twitterImage: `${siteUrl}/images/og-image.jpg`,
+  twitterImage: `${siteUrl}/images/og-image.png`,
 })
 
 useHead({

@@ -5,7 +5,7 @@ const siteUrl = config.public.siteUrl
 const title = "Dave Bokil - Technical Product Growth, Innovation, and Strategy"
 const description =
 "Digital product and transformation leader with 10+ years of experience driving complex, multi-workstream initiatives across CRM, mobile, web, and enterprise platforms. I specialize in turning organizational needs into scalable digital systems, establishing delivery governance, and aligning cross-functional teams around shared outcomes."
-const ogImage = `${siteUrl}/images/og-image.jpg`
+const ogImage = `${siteUrl}/images/og-image.png`
 
 useSeoMeta({
   title,
@@ -15,8 +15,8 @@ useSeoMeta({
   ogType: "website",
   ogUrl: siteUrl,
   ogImage,
-  ogImageWidth: 1536,
-  ogImageHeight: 1024,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   twitterCard: "summary_large_image",
   twitterTitle: title,
   twitterDescription: description,
