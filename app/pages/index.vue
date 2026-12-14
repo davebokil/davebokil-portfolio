@@ -232,13 +232,4 @@ onBeforeUnmount(() => window.removeEventListener("resize", fitAll))
   color: #000;
   padding-bottom: 0.02em;
 }
-
-/* Nav: scrolls away with the hero instead of floating over the work list */
-@media screen and (min-width: 53em) {
-  .home :deep(.frame) {
-    position: absolute;
-    height: 100vh;
-    height: 100dvh;
-  }
-}
 </style>

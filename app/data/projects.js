@@ -1,18 +1,13 @@
-// Single source for everything the site links to as "work": the homepage Selected Work list,
-// the nav dropdowns, and the "Next case study" links at the foot of each case study.
+// Single source for everything the site links to as "work": the homepage Selected Work list
+// and the "Next case study" links at the foot of each case study. (The nav links to /#work
+// rather than listing projects.)
 //
 // group:      "work" (case studies) | "recognition" (awards) | "side" (side projects)
-// navLabel:   label in the nav dropdown (defaults to title)
-// trackLabel: GA event_label for nav clicks; kept stable so historical menu_click data lines up
-// gated:      the case study is behind PasswordGate
 export const projects = [
   {
     group: "work",
     title: "NBPA Portal",
-    navLabel: "NBPA Portal Mobile App",
-    trackLabel: "NBPA Portal Case Study",
     href: "/nbpa-portal",
-    gated: true,
     summary:
       "Self-service app for every NBA player, agent and advisor: licensing payouts, contracts and union news in one place.",
     role: "Director of Digital Product, NBPA",
@@ -23,10 +18,7 @@ export const projects = [
   {
     group: "work",
     title: "NBPA CRM",
-    navLabel: "NBPA CRM (Salesforce)",
-    trackLabel: "NBPA CRM Case Study",
     href: "/nbpa-crm",
-    gated: true,
     summary:
       "Ground-up build of NBPA's Salesforce CRM, from concept to enterprise launch: personalized player journeys on one real-time, automated platform.",
     role: "Director of Digital Product, NBPA",
@@ -37,10 +29,7 @@ export const projects = [
   {
     group: "work",
     title: "Poeltl",
-    navLabel: "Poeltl: NBA Guessing Game",
-    trackLabel: "Poeltl Case Study",
     href: "/poeltl",
-    gated: true,
     summary: "Full product relaunch of the NBPA-acquired, Wordle-style daily NBA guessing game.",
     role: "Director of Digital Product, NBPA",
     year: "2024–25",
@@ -50,10 +39,7 @@ export const projects = [
   {
     group: "work",
     title: "REVE Model 1",
-    navLabel: "REVE Model 1 iOS App",
-    trackLabel: "REVE Model 1 Case Study",
     href: "/reve-model-1",
-    gated: false,
     summary:
       "Analog-style synth and echo machine, ported solo from the browser to a native iOS DSP engine with AI coding agents.",
     role: "Founder, design & engineering",
@@ -64,7 +50,6 @@ export const projects = [
   {
     group: "recognition",
     title: "NBPA refurbishment of Rucker Park, Harlem",
-    trackLabel: "Rucker Park",
     href: "https://www.hashtagsports.com/awards/shortlist-2022/nbpa-refurbishment-of-rucker-park-harlem",
     external: true,
     summary: "Hashtag Sports Awards shortlist",
@@ -73,7 +58,6 @@ export const projects = [
   {
     group: "recognition",
     title: "NBPA 450 Gives: It's Better to Click & Receive",
-    trackLabel: "450 Gives",
     href: "https://www.hashtagsports.com/awards/shortlist-2022/nbpa-450-gives-its-better-to-click-receive",
     external: true,
     summary: "Hashtag Sports Awards shortlist",
@@ -82,7 +66,6 @@ export const projects = [
   {
     group: "side",
     title: "Breakbeat Generator",
-    trackLabel: "Breakbeat Generator",
     href: "https://breaks.davebokil.com/",
     external: true,
     summary: "Web-based breakbeat generator",
@@ -90,7 +73,6 @@ export const projects = [
   {
     group: "side",
     title: "FripperTripper Web Synth",
-    trackLabel: "Web Based Synthesizer",
     href: "https://frippertripper.davebokil.com/",
     external: true,
     summary: "Web-based synthesizer",

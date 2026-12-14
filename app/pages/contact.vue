@@ -53,8 +53,6 @@ async function handleSubmit() {
   <main class="policy" :style="{ backgroundColor: bg }">
     <SiteNav light />
     <div class="policy__wrap">
-      <a class="policy__back" href="/">&larr; davebokil.com</a>
-
       <WiggleWord tag="h1" class="policy__title" text="CONTACT" label="Contact" @color="bg = $event" />
 
       <p>
@@ -106,7 +104,7 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
 
 @media screen and (min-width: 53em) {
   .policy {
-    padding-top: 9rem; /* clear the fixed nav */
+    padding-top: 9rem; /* clear the nav, which overlays the top of the page */
   }
 }
 
@@ -114,14 +112,6 @@ Got a question, a project in mind, or just want to say hello? Drop a message bel
   width: 100%;
   max-width: 42rem;
   line-height: 1.6;
-}
-
-.policy__back {
-  display: inline-block;
-  margin-bottom: 3rem;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  font-size: 0.85rem;
 }
 
 .policy__title {

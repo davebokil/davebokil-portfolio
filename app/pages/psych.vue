@@ -364,64 +364,21 @@ onBeforeUnmount(() => {
 /* --- Nav: restyled to match the poster lettering --- */
 .psych :deep(.frame) {
   z-index: 1000;
-}
-.psych :deep(.frame__links a),
-.psych :deep(.frame__links__dropdown-trigger) {
   font-family: "Shrikhand", "Cooper Black", serif;
-  font-weight: 400;
   font-size: 1.15rem;
   letter-spacing: 0.5px;
   color: #f7d117;
-  transition: color 0.15s ease;
 }
-.psych :deep(.frame__links a:hover),
-.psych :deep(.frame__links a:focus),
-.psych :deep(.frame__links__dropdown-trigger:hover),
-.psych :deep(.frame__links__dropdown-trigger:focus) {
-  color: #8dc63f;
+.psych :deep(.frame a) {
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
-/* Dark panel behind the dropdowns so they stay readable over the dots */
-.psych :deep(.frame__links__submenu) {
-  margin-top: 0.75rem;
-  padding: 1rem 1.25rem;
-  background: #120a0a;
-  border-radius: 18px;
-}
-.psych :deep(.frame__links__dropdown:hover .frame__links__submenu),
-.psych :deep(.frame__links__dropdown:focus-within .frame__links__submenu) {
-  max-height: 40rem;
-}
-.psych :deep(.frame__links__submenu::before),
-.psych :deep(.frame__links__submenu-item::before),
-.psych :deep(.frame__links__submenu-item::after) {
+/* Shrikhand has no ↗ glyph; the fallback looks out of place */
+.psych :deep(.frame a [aria-hidden]) {
   display: none;
 }
-.psych :deep(.frame__links__submenu-item) {
-  font-size: 1rem;
-}
-
-/* Stacked nav on narrow screens: keep the items close together. The dark panel's padding and
-   margin only apply while a dropdown is open, so closed dropdowns take no extra room. */
-@media screen and (max-width: 52.99em) {
-  .psych :deep(.frame) {
-    padding-top: 1.75rem;
-    line-height: 1.25;
-  }
-  .psych :deep(.frame__links__dropdown) {
-    margin: 0 0 0.35rem;
-  }
-  .psych :deep(.frame__links a) {
-    margin: 0 0.4rem;
-  }
-  .psych :deep(.frame__links__submenu) {
-    margin-top: 0;
-    padding: 0 1.25rem;
-  }
-  .psych :deep(.frame__links__dropdown:hover .frame__links__submenu),
-  .psych :deep(.frame__links__dropdown:focus-within .frame__links__submenu) {
-    margin-top: 0.5rem;
-    padding: 0.75rem 1.25rem;
-  }
+.psych :deep(.frame a:hover),
+.psych :deep(.frame a:focus-visible) {
+  color: #8dc63f;
 }
 
 @media (prefers-reduced-motion: reduce) {

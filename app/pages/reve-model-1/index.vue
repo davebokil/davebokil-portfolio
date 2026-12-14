@@ -40,8 +40,6 @@ function trackCtaClick(label, destination) {
   <SiteNav solid />
   <main class="casestudy">
     <div class="casestudy__wrap">
-      <a class="casestudy__back" href="/">&larr; davebokil.com</a>
-
       <!-- Hero -->
       <section class="casestudy__hero">
         <div class="casestudy__heading">

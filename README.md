@@ -35,7 +35,7 @@ Each linked case study ends with a "Next case study" link, cycling through the c
 
 ## Adding or changing work
 
-`app/data/projects.js` is the single list of everything the site links to as work. The homepage list, the nav's Portfolio and Fun Stuff menus, and the "Next case study" links all read from it, so add, remove or reorder projects there. Each entry has a `group` (`work`, `recognition` or `side`), and the order within a group is the order on the site. `trackLabel` is the GA label for nav clicks; keep it stable so historical data lines up.
+`app/data/projects.js` is the single list of everything the site links to as work. The homepage list and the "Next case study" links read from it, so add, remove or reorder projects there. Each entry has a `group` (`work`, `recognition` or `side`), and the order within a group is the order on the site.
 
 ## Structure
 
@@ -44,7 +44,7 @@ app/
   assets/css/main.css      global styles, nav frame, shared typography
   assets/css/casestudy.css styles shared by the case study pages (loaded per page as scoped CSS)
   components/
-    SiteNav.vue            top navigation (Portfolio / Fun Stuff dropdowns, built from projects.js)
+    SiteNav.vue            top bar: name (home link, hidden on /) + Work, Contact, LinkedIn, GitHub
     WorkList.vue           homepage Selected work list
     NextProject.vue        "Next case study" link at the foot of each case study
     WiggleWord.vue         letters that recolour the page on hover (homepage wordmark, contact title)
