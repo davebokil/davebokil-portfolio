@@ -17,10 +17,6 @@ body {
     --color-link-hover: #ebebeb;
     color: var(--color-text);
     background-color: var(--color-bg);
-    background: url('/images/1.jpeg');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
     font-family: var(--font-sans);
     font-weight: 400;
     letter-spacing: -0.015em;
@@ -128,26 +124,10 @@ main {
     padding: 2rem 5vw;
 }
 
-.content__title {
-    font-size: clamp(4rem, 10vw, 9rem);
-    text-transform: uppercase;
-    line-height: 0.8;
-    font-family: var(--font-sans);
-    font-weight: 900;
-    letter-spacing: -0.015em;
-    margin: 0 0 0rem 0;
-    max-width: 80rem;
-}
-
 .content__text {
     font-size: 1.57em;
     /* font-weight: bold; */
     margin: 1em 0;
-}
-
-.content__title em {
-    display: block;
-    font-weight: 400;
 }
 
 .content a {

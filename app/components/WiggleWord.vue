@@ -13,7 +13,8 @@ const props = defineProps({
 const emit = defineEmits(["color"])
 
 const letters = computed(() =>
-  [...props.text].map((c, i) => ({ c, bg: PALETTE[i % PALETTE.length] })),
+  // Spaces become non-breaking: a plain space alone in an inline-block letter collapses to nothing
+  [...props.text].map((c, i) => ({ c: c === " " ? "\u00a0" : c, bg: PALETTE[i % PALETTE.length] })),
 )
 
 // --- Idle nudge, until the visitor has found the effect
